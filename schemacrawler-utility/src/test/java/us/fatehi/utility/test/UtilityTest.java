@@ -12,6 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static us.fatehi.utility.Utility.commonPrefix;
 import static us.fatehi.utility.Utility.convertForComparison;
 import static us.fatehi.utility.Utility.hasNoUpperCase;
@@ -122,8 +123,13 @@ public class UtilityTest {
       {"BLUE", "#0000FF"}
     };
 
+    final Map<String, String> finalMap = new HashMap<>();
+    MapUtils.putAll(finalMap, map);
+    final String joined = join(finalMap, ",");
+
     assertThat(
-        join(MapUtils.putAll(new HashMap<>(), map), ","), is("RED=null,null=#00FF00,BLUE=#0000FF"));
+        Arrays.asList(joined.split(",")),
+        containsInAnyOrder("RED=null", "null=#00FF00", "BLUE=#0000FF"));
   }
 
   @Test
